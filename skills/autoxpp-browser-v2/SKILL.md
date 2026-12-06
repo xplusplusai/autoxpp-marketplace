@@ -105,7 +105,9 @@ or syntax changes. Our wrapper (this file) is unaffected — no project changes 
 
 ## CRITICAL RULES (READ FIRST)
 
-1. **AUTH FIRST**: Before navigating to ANY URL, check for saved auth state and restore it. Do NOT ask user to log in manually until restore has been tried.
+1. **AUTH FIRST**: Before navigating to ANY URL, check for saved auth state and restore it. Do NOT ask user to log in manually until restore has been tried. **Exception:** after a build with SyncDatabase or a deploy that restarted services, do NOT attempt `state-load` — clear cookies first (see rule 1b), then do a fresh login.
+
+1b. **CLEAR COOKIES AFTER BUILD/DEPLOY**: After any build+SyncDatabase or deployment that restarts environment services, the AOS app pool recycles and regenerates session encryption keys. Stale FedAuth cookies from the prior app pool cause a redirect loop. Before re-authenticating, clear cookies: `playwright-cli execute "async page => { const client = await page.context().newCDPSession(page); await client.send('Network.clearBrowserCookies'); return 'cookies cleared'; }"`. Then navigate to the D365 URL for a fresh login flow. See `d365-fo.md` "Auth Invalidation After Deployment" for details.
 
 2. **SAVE AUTH AFTER LOGIN**: After ANY successful login (manual or restored), capture and save auth state before doing anything else.
 
@@ -185,6 +187,30 @@ or syntax changes. Our wrapper (this file) is unaffected — no project changes 
     - Stopping a background Bash task does **not** kill the test script it started. The orphan keeps clicking into the browser session — into whatever page you have since navigated to. Before touching the browser after a stopped run: `pkill -f "test-|run-all"` (match your script names) and check `pgrep -af playwright-cli`.
     - Foreground `sleep` longer than a few seconds is blocked in Claude Code. Wait for a long run with the **Monitor** tool on `tail -F run.log | grep --line-buffered "PASS\|FAIL\|RUN COMPLETE"` (30-minute cap — re-arm it when it expires), never with a sleep loop. Pair with rule 11's orphan guards inside the script itself.
 
+16. **STALE CACHED SCRIPTS AFTER A CODE CHANGE**: The `--persistent` profile keeps its HTTP cache across sessions. If a page behaves as if a script or stylesheet change is missing (a config key is undefined, a new element is absent) while `curl` shows the server already serves the new file, the browser is running a cached copy. A plain `page.reload()` does not fix it, and neither does disabling the cache through a CDP session before reloading. Re-fetch the changed files with cache bypass, then reload:
+    ```js
+    await page.evaluate(async () => {
+      for (const u of ['/js/<changed-script>.js', '/<changed-page>.html'])   // the files that changed
+        await fetch(u, { cache: 'reload' });
+    });
+    await page.reload();
+    ```
+    Check this before concluding that the page or the change is broken.
+    The cache is keyed by full URL: a page that loads the same file under a versioned URL
+    (`<script>.js?v=2`) holds a separate stale copy, so re-fetch every URL variant the pages use
+    (search the pages for `<changed-file>?`). When a test sweeps many pages, also re-fetch each page's
+    own URL before navigating to it, because the page HTML is cached too.
+
+17. **LOCAL HTML FILES NEED A LOCALHOST SERVER**: `playwright-cli` blocks `file:` URLs (allowed: `http:`, `https:`, `about:`, `data:`). `goto file:///...` prints an error but the tab stays on `about:blank`, and a screenshot taken next is a blank image. To open a locally generated HTML file (email preview, report, generated page), put it in its own folder, serve that folder on a spare localhost port, and stop the server afterwards:
+    ```bash
+    python -m http.server {port} --bind 127.0.0.1 --directory "{folder}" >/dev/null 2>&1 &
+    echo $! > "{folder}/.server.pid"
+    playwright-cli goto "http://127.0.0.1:{port}/{file}.html"
+    # ... screenshots ...
+    kill "$(cat "{folder}/.server.pid")" && rm "{folder}/.server.pid"
+    ```
+    Save the process ID to a file, not a shell variable: each Bash tool call is a new shell, so a variable set when the server started is empty by the time you stop it, and the server is left running. After any `goto`, confirm the page URL is the target before capturing evidence; a blank screenshot of a few KB means the navigation did not happen.
+
 ---
 
 ## Section 1: Environment Check
@@ -223,8 +249,11 @@ or syntax changes. Our wrapper (this file) is unaffected — no project changes 
 │                                                               │
 │     IF snapshot succeeds (browser already running):            │
 │       → DO NOT close it. Reuse the existing browser.          │
-│       → Open a new tab for the target URL:                    │
-│         playwright-cli tab-new {target-url}                   │
+│       → Open a new tab, then navigate it:                     │
+│         playwright-cli tab-new                                │
+│         playwright-cli goto {target-url}                      │
+│         (tab-new {url} can leave the tab on about:blank —     │
+│         the tab list tab-new prints shows it.)                │
 │       → Auth is already valid (persistent profile).           │
 │       → Skip to step 4 (load knowledge).                      │
 │                                                               │
@@ -564,6 +593,22 @@ Web frameworks often render confirmation/info dialogs as DOM elements, not nativ
 - For app-rendered dialogs: snapshot → find button ref → click it
 - **Check site reference** for dialog patterns specific to the app
 
+### File Uploads
+- **Put the test file inside the workspace.** `playwright-cli upload <file>` rejects any path outside
+  the allowed roots (`File access denied: … is outside allowed roots. Allowed roots: <folder>`). The
+  allowed root is the folder the session was opened from. Copy the file into it (for example the
+  screenshots/evidence folder) first, and delete it afterwards.
+- **A failed `upload` closes the file chooser.** The next attempt then fails with
+  `can only be used when there is related modal state present`. Re-open the chooser (click the
+  upload control again) before retrying.
+- **Hidden file input — set the files directly.** When the control is a drop zone with a hidden
+  `<input type="file">` and a "browse" label that has no ref, clicking the zone's ref opens no
+  chooser, and `upload` fails with the same "related modal state" error. Skip the chooser:
+  `playwright-cli run-code "async page => { await page.setInputFiles('#<input-id>', '<path-inside-workspace>'); }"`
+  Find the input's id or selector in the page source or with `eval`. The allowed-roots check applies
+  here too, so the file must still be inside the workspace. Then snapshot and confirm the file name
+  appears in the control before submitting. (2026-11-21)
+
 ### Session Monitoring During Long Waits
 When this skill is idle while another skill runs (build, deploy, data migration):
 - The browser session may expire due to inactivity timeouts
@@ -779,7 +824,7 @@ When navigating to a NEW site (not previously seen), identify it:
 1. After page loads, inspect:
    - Page title (from snapshot)
    - Framework indicators via eval:
-     playwright-cli eval "(() => {
+     playwright-cli eval "() => {
        const s = {};
        if (window.$dyn) s['d365-fo'] = true;
        if (window.Xrm) s['d365-ce'] = true;
@@ -787,7 +832,9 @@ When navigating to a NEW site (not previously seen), identify it:
        if (window.GlideAjax) s['servicenow'] = true;
        s._title = document.title;
        return JSON.stringify(s);
-     })()"
+     }"
+     Pass a function (`() => {...}`) or a bare expression, never an invoked
+     expression (`(() => {...})()`) — the CLI calls the result itself.
 
 2. Derive site key (lowercase kebab-case):
    "D365 Finance & Operations" → d365-fo

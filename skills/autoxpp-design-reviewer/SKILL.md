@@ -1,12 +1,12 @@
 ---
 name: autoxpp-design-reviewer
 description: >-
-  Pre-coding design review gate between req-analyzer and dev-v2. Runs for
-  requirements classified as complex or risky. Loads design-reviewer +
-  senior-fo-developer roles, reads requirement.txt / work_items.md /
-  test_cases.md and relevant dev-reference sections, and writes
-  design_review.md with PASS / NEEDS-WORK / BLOCKED verdict. Dev-v2 cannot
-  proceed until PASS.
+  Design review gate with three modes: pre-coding review/re-review (between
+  req-analyzer and dev-v2, for complex/risky requirements) and post-implementation
+  audit (after code-reviewer, cross-references code review findings against prior
+  design approvals). Loads design-reviewer + senior-fo-developer roles, reads
+  requirement.txt / work_items.md / test_cases.md / code_review.md (audit mode),
+  and writes design_review.md with PASS / NEEDS-WORK / BLOCKED verdict.
 ---
 
 # AutoXPP Design Reviewer
