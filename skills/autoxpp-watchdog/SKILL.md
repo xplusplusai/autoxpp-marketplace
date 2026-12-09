@@ -1,7 +1,7 @@
 ---
 name: autoxpp-watchdog
 description: >-
-  Lifecycle progress monitor and stall detector. Spawned ONCE at lifecycle start
+  Lifecycle progress monitor, stall detector, and routing compliance enforcer. Spawned ONCE at lifecycle start
   as a lightweight background LLM agent. Runs a 5-minute cycle: reads
   lifecycle.log + agent_conversation.txt + workspace file activity to determine
   current phase status, then appends [watchdog] PROGRESS ticks (with context)
