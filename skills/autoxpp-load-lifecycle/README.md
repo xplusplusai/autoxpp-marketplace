@@ -12,7 +12,7 @@ This skill collapses that fragile recipe into one invocation. It also enforces t
 
 1. **Resolves workspace** -- from a DevOps ticket URL, free text, explicit path, or auto-detection of an in-progress lifecycle
 2. **Writes `requirement.txt`** -- fetches ticket details from Azure DevOps (including comments, attachments, inline screenshots) or writes user-provided text verbatim
-3. **Initializes workspace layout** -- creates the canonical folder structure (`system/`, `logs/`, `supervisor_injections/`, `artifacts/`)
+3. **Initializes workspace layout** -- creates the canonical folder structure (`system/`, `logs/`, `artifacts/`)
 4. **Arms the watchdog** -- spawns the lifecycle watchdog via Monitor to catch stalled transitions
 5. **Launches parallel analysis** -- `autoxpp-req-analyzer` (foreground, produces work items) and `autoxpp-test-composer` (background, produces test cases) run simultaneously
 6. **Gates on design review** -- for complex/risky requirements, invokes the design reviewer before coding can proceed
@@ -40,15 +40,13 @@ dev-v2 done                      --> build
 build done                       --> tester
 build fail                       --> dev-v2 (fix-loop)
 tester green                     --> DONE
-tester non-green (N<3)           --> dev-v2 (fix-loop)
-tester non-green (N=3)           --> quality-supervisor retrospective
-tester non-green (N>=5)          --> FAIL + escalate to human
+tester non-green (N<M)           --> dev-v2 (fix-loop)
+tester non-green (N>=M)          --> FAIL + escalate to human
 ```
 
 ## Fix-Loop Circuit Breaker
 
 The skill defines the circuit breaker that prevents runaway fix-loops:
-- **Iteration 3**: mandatory quality supervisor retrospective before proceeding
-- **Iteration 4**: allowed only if the retrospective did not PAUSE
-- **Iteration 5+**: automatic FAIL, lifecycle halts
+- **N=M** (`defaults.maxFixLoopIterations`, default 3): absolute hard stop, lifecycle emits FAIL
+- **M=0**: unlimited iterations (no hard stop)
 

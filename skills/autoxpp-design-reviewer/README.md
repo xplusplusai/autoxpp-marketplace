@@ -38,7 +38,4 @@ The lifecycle bootloader invokes this skill automatically based on the requireme
 | **NEEDS-WORK** | Minor issues (1-2 missing details) | Auto-fix and re-review (max 2 rounds) |
 | **BLOCKED** | Fundamental design flaw | Lifecycle halts, human must intervene |
 
-## Supervisor Hook
-
-The review output includes a "Supervisor Hook" section listing what the quality supervisor should watch for during the coding phase. For example: "If `doUpdate()` appears on a framework-owned status field, this is the anti-pattern flagged in WI-3 -- intervene immediately." The review's insights carry forward into active monitoring, not just a one-shot document.
 

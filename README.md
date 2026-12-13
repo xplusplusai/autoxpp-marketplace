@@ -83,7 +83,7 @@ Each agent is a standalone skill. Use the full lifecycle or invoke individual sk
              (auto, up to 3 iterations)
 ```
 
-The watchdog monitors the entire lifecycle and alerts on stalled transitions. A quality supervisor audits design decisions and flags epistemic drift on complex requirements.
+The watchdog monitors the entire lifecycle and alerts on stalled transitions.
 
 ---
 
@@ -104,7 +104,6 @@ The watchdog monitors the entire lifecycle and alerts on stalled transitions. A 
 | **autoxpp-req-analyzer** | Pro | Decomposes a requirement into structured work items with dependency order, artifact types, and complexity classification. |
 | **autoxpp-test-composer** | Pro | Generates structured test cases from the requirement, including setup steps, expected outcomes, and verification queries. |
 | **autoxpp-design-reviewer** | Pro | Pre-coding design review gate. Validates the proposed solution against D365 patterns and flags risks before a single line of code is written. |
-| **autoxpp-quality-supervisor** | Pro | Epistemic watchdog. Audits design decisions, detects assumption drift, and injects corrections during long coding phases. |
 
 ### Testing & Verification
 

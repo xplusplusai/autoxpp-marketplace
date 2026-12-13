@@ -35,5 +35,5 @@ A plan that only touches the Accept layer ships a bug. The analyzer rejects unde
 |:-----|:---------|:------------------|
 | `simple` | 1-2 work items, no framework invariants | Design review skipped |
 | `complex` | 3+ work items, posting/batch/multi-form | Design review recommended |
-| `risky` | WHS/inventory/posting invariants, framework bypasses, prior multi-iteration failures | Design review mandatory, quality supervisor active |
+| `risky` | WHS/inventory/posting invariants, framework bypasses, prior multi-iteration failures | Design review mandatory |
 

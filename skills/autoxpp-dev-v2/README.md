@@ -22,12 +22,12 @@ For requirements classified as `complex` or `risky`, the design reviewer produce
 
 ## Fix Loop
 
-When test failures arrive via `test_report.md`, the skill re-enters in fix mode: reads the failures, traces them back to specific work items, fixes the code, and exits for another build-test cycle. Progress is logged continuously so the quality supervisor can detect drift.
+When test failures arrive via `test_report.md`, the skill re-enters in fix mode: reads the failures, traces them back to specific work items, fixes the code, and exits for another build-test cycle. Progress is logged continuously for fix-loop diagnosis and eval review.
 
 ## Key Principles
 
 - **Never guess at APIs** -- load the reference pattern first, read standard code second, write custom code third
 - **Never prompt for input** -- if stuck, write the question to the conversation log and continue with best judgment
 - **Dependency order is non-negotiable** -- the requirement analyzer sorted the work items; implement them in that order
-- **Progress logging is mandatory** -- the quality supervisor reads the progress log to catch assumption drift, so every decision, every file read, every assumption gets logged as it happens
+- **Progress logging is mandatory** -- every decision, every file read, every assumption gets logged as it happens for fix-loop diagnosis and eval review
 

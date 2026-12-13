@@ -29,8 +29,7 @@ The watchdog also serves as the lifecycle's **progress ticker** -- every 5 minut
 
 Thresholds follow the configured fix-loop limit M (`defaults.maxFixLoopIterations`, default 3):
 
-- **Iteration M** without a supervisor retrospective: `NOTICE` (the quality supervisor is due)
-- **Iteration M+3 and above**: `ESCALATE` (the lifecycle's hard stop is reached; the orchestrator decides and writes the lifecycle line)
+- **Iteration N >= M**: `ESCALATE` (the lifecycle's hard stop is reached; the orchestrator decides and writes the lifecycle FAIL line)
 
 The watchdog writes only `[watchdog]` lines. It never writes the lifecycle's own `DONE` or `FAIL` line.
 
