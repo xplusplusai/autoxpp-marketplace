@@ -1,10 +1,6 @@
 ---
 name: autoxpp-azure-devops
-description: >-
-  Use when the user asks to read, query, or interact with Azure DevOps work
-  items, tickets, comments, attachments, or boards. Triggers on phrases like
-  "read ticket", "check devops", "work item", "devops comments", "ticket 1069",
-  or any Azure DevOps URL (dev.azure.com).
+description: Use when the user asks to read, query, or interact with Azure DevOps work items, tickets, comments, attachments, or boards. Triggers on phrases like "read ticket", "check devops", "work item", "devops comments", "ticket 1069", or any Azure DevOps URL (dev.azure.com).
 ---
 
 # AutoXPP Azure DevOps

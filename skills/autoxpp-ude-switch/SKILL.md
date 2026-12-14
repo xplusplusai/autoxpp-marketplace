@@ -1,6 +1,6 @@
 ---
 name: autoxpp-ude-switch
-description: >-
+description: >
   Quick-switch Visual Studio 2022 UDE between multiple online D365 F&O
   environments (different customers) on a single machine. Use when user
   says "switch UDE", "switch FO env", "change to customer X env",
