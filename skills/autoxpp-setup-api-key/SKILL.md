@@ -97,7 +97,7 @@ After writing, tell the user:
 
 ## Notes
 
-- Free skills (browser-v2, azure-devops, sql-jit, ude-switch) work without an API key or MCP connection.
+- All skills, including the free ones (browser-v2, azure-devops, sql-jit, ude-switch), need the `autoxpp` MCP connection that this skill sets up.
 - The plugin handles skill distribution. This skill handles MCP server configuration only.
 - Global MCP lands in the user's Claude config (`~/.claude.json`).
 - Project MCP lands in `.mcp.json` in the workspace root.

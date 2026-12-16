@@ -186,7 +186,22 @@ AutoXPP ships as a plugin of reusable skills for two agent hosts. Both editions 
 
 ## Installation
 
-See [xplusplus.ai/install.html](https://xplusplus.ai/install.html) for setup instructions.
+In Claude Code 2.1.275 or later:
+
+```
+/plugin install autoxpp --marketplace xplusplusai/autoxpp-marketplace
+```
+
+On older versions:
+
+```
+/plugin marketplace add xplusplusai/autoxpp-marketplace
+/plugin install autoxpp@xplusplus-ai
+```
+
+Then restart Claude Code and run `/autoxpp-setup-api-key` to connect to the AutoXPP server.
+
+See [xplusplus.ai/install.html](https://xplusplus.ai/install.html) for full setup instructions.
 
 ---
 
