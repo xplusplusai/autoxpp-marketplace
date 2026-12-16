@@ -17,7 +17,7 @@ description: >-
 
 # AutoXPP Browser V2
 
-AI-powered D365 F&O skill by XPLUSPLUS.AI. Free — no API key required.
+AI-powered D365 F&O skill by XPLUSPLUS.AI. Free — requires an AutoXPP API key.
 
 ## How to activate
 

@@ -1,6 +1,6 @@
 ---
 name: autoxpp-setup-api-key
-description: Configure your AutoXPP API key and MCP connection for premium skill access.
+description: Configure your AutoXPP API key and MCP connection for AutoXPP skill access.
 ---
 
 # AutoXPP API Key Setup
@@ -97,7 +97,7 @@ After writing, tell the user:
 
 ## Notes
 
-- All skills, including the free ones (browser-v2, azure-devops, sql-jit, ude-switch), need the `autoxpp` MCP connection that this skill sets up.
+- All skills, including the free ones (browser-v2, azure-devops, sql-jit, ude-switch), need an API key and the `autoxpp` MCP connection that this skill sets up.
 - The plugin handles skill distribution. This skill handles MCP server configuration only.
 - Global MCP lands in the user's Claude config (`~/.claude.json`).
 - Project MCP lands in `.mcp.json` in the workspace root.
