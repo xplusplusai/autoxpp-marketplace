@@ -3,11 +3,11 @@ name: autoxpp-sql-jit
 description: >-
   Acquire Just-In-Time read-only SQL credentials from VS2022's 'SQL Credentials
   for Dynamics 365 FinOps' dialog for the active online UDE environment. Auto-
-  launches VS2022 if not running (reuses autoxpp-build launcher scripts, same
+  launches VS2022 if not running (shared VS launcher scripts in autoxpp-common,
   3-attempt retry loop), drives the JIT dialog via PowerShell UIA,
   captures the connection string from clipboard, writes it to
   ~/.autoxpp/ude-configs.json → udeConfigs[].sqlCache. Credentials last
-  ~24h. Companion to scripts/sql.py which reads the cache and
+  ~24h. Companion to autoxpp-common/scripts/sql.py which reads the cache and
   runs queries via pyodbc. Use when a test case or investigation needs SQL
   access to internal tables / aggregates / joins that OData cannot express.
 ---
