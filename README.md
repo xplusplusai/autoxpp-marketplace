@@ -228,6 +228,10 @@ Implement a batch job that processes staging records and posts inventory journal
 ### Direct SQL Query (after credentials are cached)
 
 ```bash
+# AutoXPP Professional (fetched through the MCP server):
+#   ~/.autoxpp/cache/scripts/sql.py
+# Free skills from autoxpp-skills-public:
+#   <skills-root>/autoxpp-common/scripts/sql.py
 python ~/.autoxpp/cache/scripts/sql.py query \
   --env <env-name> \
   --sql "SELECT TOP 10 * FROM InventTrans WHERE DataAreaId = '1000'" \
