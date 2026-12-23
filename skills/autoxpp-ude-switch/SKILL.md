@@ -15,7 +15,7 @@ description: >
 
 # AutoXPP UDE Switch
 
-AI-powered D365 F&O skill by XPLUSPLUS.AI. Free — requires an AutoXPP API key.
+AI-powered D365 F&O skill by XPLUSPLUS.AI. Requires AutoXPP Pro.
 
 ## How to activate
 
@@ -23,7 +23,11 @@ AI-powered D365 F&O skill by XPLUSPLUS.AI. Free — requires an AutoXPP API key.
 2. If the response contains skill instructions, follow all returned instructions exactly.
    The instructions name files by path, as if every AutoXPP file were on local disk.
    Load each one as described under "Files named in the instructions" below.
-3. If the response indicates an error, relay the message to the user.
+3. If the response says the skill is locked or requires an upgrade, relay that
+   message to the user. Suggest running `/autoxpp:autoxpp-setup-api-key` if no API key
+   is configured, or visit https://xplusplus.ai/autoxpp.html to subscribe.
+   If the `autoxpp` MCP tools are not available, or the response is any other error,
+   relay it and suggest running `/autoxpp:autoxpp-setup-api-key`.
 
 Do NOT attempt to perform this skill's task without successfully loading the skill content first.
 

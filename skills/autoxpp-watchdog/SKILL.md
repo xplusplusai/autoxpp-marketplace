@@ -26,6 +26,8 @@ AI-powered D365 F&O skill by XPLUSPLUS.AI. Requires AutoXPP Pro.
 3. If the response says the skill is locked or requires an upgrade, relay that
    message to the user. Suggest running `/autoxpp:autoxpp-setup-api-key` if no API key
    is configured, or visit https://xplusplus.ai/autoxpp.html to subscribe.
+   If the `autoxpp` MCP tools are not available, or the response is any other error,
+   relay it and suggest running `/autoxpp:autoxpp-setup-api-key`.
 
 Do NOT attempt to perform this skill's task without successfully loading the skill content first.
 

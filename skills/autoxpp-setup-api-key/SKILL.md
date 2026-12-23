@@ -20,7 +20,7 @@ First, try to call the `autoxpp` MCP tool `validate_license`.
 
 If the user provided a key as an argument (e.g. `/autoxpp:autoxpp-setup-api-key ak_xxxxxxxx`), use that.
 
-Otherwise, ask the user for their key. It should start with `ak_` (e.g. `ak_xxxxxxxx`). If they don't have one, direct them to https://xplusplus.ai/autoxpp.html to get one. A key is free and covers the free skills; premium skills need an AutoXPP Pro subscription.
+Otherwise, ask the user for their key. It should start with `ak_` (e.g. `ak_xxxxxxxx`). If they don't have one, direct them to https://xplusplus.ai/autoxpp.html to get one. The skills need an AutoXPP Pro subscription.
 
 ## Step 3: Detect plugin scope and choose MCP placement
 
@@ -97,7 +97,7 @@ After writing, tell the user:
 
 ## Notes
 
-- All skills, including the free ones (browser-v2, azure-devops, sql-jit, ude-switch), need an API key and the `autoxpp` MCP connection that this skill sets up.
+- All skills need an AutoXPP Pro key and the `autoxpp` MCP connection that this skill sets up.
 - The plugin handles skill distribution. This skill handles MCP server configuration only.
 - Global MCP lands in the user's Claude config (`~/.claude.json`).
 - Project MCP lands in `.mcp.json` in the workspace root.
