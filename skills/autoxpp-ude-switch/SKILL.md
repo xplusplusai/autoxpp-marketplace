@@ -21,8 +21,45 @@ AI-powered D365 F&O skill by XPLUSPLUS.AI. Free — requires an AutoXPP API key.
 
 1. Call the `autoxpp` MCP tool `get_skill_content` with `skill_name=ude-switch`
 2. If the response contains skill instructions, follow all returned instructions exactly.
-   For skills that reference additional documents (guard-rails, tables, forms, etc.),
-   call `get_reference` with the appropriate `reference_name` as instructed.
+   The instructions name files by path, as if every AutoXPP file were on local disk.
+   Load each one as described under "Files named in the instructions" below.
 3. If the response indicates an error, relay the message to the user.
 
 Do NOT attempt to perform this skill's task without successfully loading the skill content first.
+
+## Files named in the instructions
+
+This plugin does not ship the skill files. When the instructions name an `autoxpp-*` file that is
+not on disk, load it from the `autoxpp` MCP server:
+
+| The instructions name | Load it with |
+|---|---|
+| `autoxpp-<skill>/SKILL.md` | `get_skill_content` with `skill_name=<skill>` |
+| `autoxpp-<folder>/<path>`, for example `autoxpp-dev-reference/reference/guard-rails.md`, `autoxpp-common/scripts/sql.py`, `autoxpp-roles/qa-engineer.md` | `get_reference` with `reference_name=autoxpp-<folder>/<path>` |
+| `reference/<file>`, `scripts/<file>` or another bare file name that belongs to this skill | `get_reference` with `reference_name=autoxpp-ude-switch/reference/<file>`, `autoxpp-ude-switch/scripts/<file>` or `autoxpp-ude-switch/<file>` |
+| `scripts/<file>` that the instructions call a shared script | `get_reference` with `reference_name=autoxpp-scripts/<file>` |
+
+- **Folder prefixes change nothing.** A prefix such as `{skills-root}`, `{skill-dir}`, `{{skillsDir}}`,
+  `.claude/skills/` or this plugin's own `skills/` folder only says where the file would be on disk.
+  Load by the `autoxpp-...` part of the path. A path with a prefix and no `autoxpp-` folder, such as
+  `{skill-dir}/scripts/<file>`, is this skill's own file.
+- **One named file per call.** Names resolve from the content root, never relative to the file that
+  mentions them. A folder or a wildcard cannot be loaded.
+- **Scripts keep their extension** (`.ps1`, `.py`, `.sh`) in `reference_name`. For a `.md` file the
+  extension is optional.
+- **Not found.** Correct the name once with this table, or with the name the error suggests. If that
+  also fails, report the missing file. Do not try further variants.
+- **Plugin-only skills.** `autoxpp-init-session` and `autoxpp-setup-api-key` are not on the server.
+  They are this plugin's own skills: run `/autoxpp:autoxpp-init-session` or
+  `/autoxpp:autoxpp-setup-api-key`.
+- **Loaded instructions and reference files stay in your context.** Never write them to disk.
+- **A script must be on disk to run.** Save it to `~/.autoxpp/cache/scripts/<file>` and run it from
+  there. Save scripts nowhere else. Before the first script of a session, look at the newest file in
+  that folder: if it is under 24 hours old, use the scripts already there and load only missing ones;
+  otherwise load each script again when a step needs it. Then delete any `.bak` file together with
+  the script it copies (load that script again when needed), and any file that is not a `.ps1`, `.py` or `.sh` script or whose name
+  starts with `phase_`, `test_run`, `temp_` or `debug_`. Load scripts yourself, one call per file;
+  do not start a sub-agent for it.
+- **If you were told to read this file by path** (for example as a sub-agent given
+  `.../autoxpp-ude-switch/SKILL.md`), it is the same loader: do step 1, then apply these rules to
+  every other path you were given.
