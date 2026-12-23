@@ -95,7 +95,7 @@ The watchdog monitors the entire lifecycle and alerts on stalled transitions.
 |:------|:-----|:--------|
 | **autoxpp-dev-v2** | Pro | X++ coding agent. Reads work items, loads D365 reference patterns, writes metadata artifacts (classes, tables, forms, extensions, security). Follows dependency order and logs every design decision. |
 | **autoxpp-build** | Pro | Drives Visual Studio 2022's full build-deploy cycle via PowerShell UI Automation. Zero human clicks — compile, sync database, deploy to online environment, all automated. |
-| **autoxpp-browser-v2** | Free | D365 F&O browser automation via Playwright CLI. Use it instead of raw Playwright, which stalls on D365's OAuth login, async-loading SPA forms, and session resets after deploys. F&O-aware auth, form-URL and menu navigation, Dataverse and canvas app handling, self-learning site patterns, evidence capture. |
+| **autoxpp-browser-v2** | Pro | D365 F&O browser automation via Playwright CLI. Use it instead of raw Playwright, which stalls on D365's OAuth login, async-loading SPA forms, and session resets after deploys. F&O-aware auth, form-URL and menu navigation, Dataverse and canvas app handling, self-learning site patterns, evidence capture. |
 
 ### Analysis & Quality Gates
 
@@ -111,14 +111,14 @@ The watchdog monitors the entire lifecycle and alerts on stalled transitions.
 |:------|:-----|:--------|
 | **autoxpp-tester** | Pro | Executes test cases via browser automation and SQL queries. Produces structured pass/fail reports with evidence. |
 | **autoxpp-test-data-seeder** | Pro | Background agent that pre-seeds test data while the developer agent is still analyzing code — uses idle environment time. |
-| **autoxpp-sql-jit** | Free | Acquires temporary read-only SQL credentials from VS 2022's JIT dialog via UI Automation. Enables direct database queries for test verification and investigation without browser overhead — dramatically faster and cheaper than navigating D365 forms to check data. |
+| **autoxpp-sql-jit** | Pro | Acquires temporary read-only SQL credentials from VS 2022's JIT dialog via UI Automation. Enables direct database queries for test verification and investigation without browser overhead — dramatically faster and cheaper than navigating D365 forms to check data. |
 
 ### Environment & Infrastructure
 
 | Skill | Tier | Purpose |
 |:------|:-----|:--------|
-| **autoxpp-ude-switch** | Free | Switches VS 2022's Unified Developer Experience between multiple D365 environments on a single machine. One dev VM serves multiple customers. |
-| **autoxpp-azure-devops** | Free | Azure DevOps REST API client. Reads and queries work items, comments, attachments, and boards directly from Claude Code. |
+| **autoxpp-ude-switch** | Pro | Switches VS 2022's Unified Developer Experience between multiple D365 environments on a single machine. One dev VM serves multiple customers. |
+| **autoxpp-azure-devops** | Pro | Azure DevOps REST API client. Reads and queries work items, comments, attachments, and boards directly from Claude Code. |
 | **autoxpp-load-lifecycle** | Pro | Bootloader that transitions from research to autonomous execution. Creates the workspace, arms the watchdog, and launches the first phases. |
 | **autoxpp-watchdog** | Pro | External safety net. Monitors lifecycle.log for stalled phase transitions and emits alerts when expected successor events are missing. |
 | **autoxpp-submit-learnings** | Pro | Extracts durable learnings from sessions and lifecycles, sanitizes, and submits to the xgen backend for centralized author review. Human-gated. |
@@ -228,10 +228,6 @@ Implement a batch job that processes staging records and posts inventory journal
 ### Direct SQL Query (after credentials are cached)
 
 ```bash
-# AutoXPP Professional (fetched through the MCP server):
-#   ~/.autoxpp/cache/scripts/sql.py
-# Free skills from autoxpp-skills-public:
-#   <skills-root>/autoxpp-common/scripts/sql.py
 python ~/.autoxpp/cache/scripts/sql.py query \
   --env <env-name> \
   --sql "SELECT TOP 10 * FROM InventTrans WHERE DataAreaId = '1000'" \
