@@ -54,12 +54,12 @@ not on disk, load it from the `autoxpp` MCP server:
   `/autoxpp:autoxpp-setup-api-key`.
 - **Loaded instructions and reference files stay in your context.** Never write them to disk.
 - **A script must be on disk to run.** Save it to `~/.autoxpp/cache/scripts/<file>` and run it from
-  there. Save scripts nowhere else. Before the first script of a session, look at the newest file in
-  that folder: if it is under 24 hours old, use the scripts already there and load only missing ones;
-  otherwise load each script again when a step needs it. Then delete any `.bak` file together with
-  the script it copies (load that script again when needed), and any file that is not a `.ps1`, `.py` or `.sh` script or whose name
-  starts with `phase_`, `test_run`, `temp_` or `debug_`. Load scripts yourself, one call per file;
-  do not start a sub-agent for it.
+  there. A file that a script reads, such as `template.html`, is saved beside it. Save neither
+  anywhere else, and never in the workspace. Before the first script of a session, delete the files in
+  that folder that are over 24 hours old, with one command for the whole folder. After that, use the
+  scripts that are there and load a script when a step needs it and it is missing. When a step says
+  that a copy is outdated, delete that one file and load it again. Always delete an old copy before
+  you save the new one. Load scripts yourself, one call per file; do not start a sub-agent for it.
 - **If you were told to read this file by path** (for example as a sub-agent given
   `.../autoxpp-design-reviewer/SKILL.md`), it is the same loader: do step 1, then apply these rules to
   every other path you were given.
