@@ -44,8 +44,8 @@ not on disk, load it from the `autoxpp` MCP server:
   `.claude/skills/` or this plugin's own `skills/` folder only says where the file would be on disk.
   Load by the `autoxpp-...` part of the path. A path with a prefix and no `autoxpp-` folder, such as
   `{skill-dir}/scripts/<file>`, is this skill's own file.
-- **One named file per call.** Names resolve from the content root, never relative to the file that
-  mentions them. A folder or a wildcard cannot be loaded.
+- **One named file per `get_reference` call.** Names resolve from the content root, never relative to
+  the file that mentions them. A folder or a wildcard cannot be loaded.
 - **Scripts keep their extension** (`.ps1`, `.py`, `.sh`) in `reference_name`. For a `.md` file the
   extension is optional.
 - **Not found.** Correct the name once with this table, or with the name the error suggests. If that
@@ -54,13 +54,16 @@ not on disk, load it from the `autoxpp` MCP server:
   They are this plugin's own skills: run `/autoxpp:autoxpp-init-session` or
   `/autoxpp:autoxpp-setup-api-key`.
 - **Loaded instructions and reference files stay in your context.** Never write them to disk.
-- **A script must be on disk to run.** Save it to `~/.autoxpp/cache/scripts/<file>` and run it from
-  there. A file that a script reads, such as `template.html`, is saved beside it. Save neither
-  anywhere else, and never in the workspace. Before the first script of a session, delete the files in
-  that folder that are over 24 hours old, with one command for the whole folder. After that, use the
-  scripts that are there and load a script when a step needs it and it is missing. When a step says
-  that a copy is outdated, delete that one file and load it again. Always delete an old copy before
-  you save the new one. Load scripts yourself, one call per file; do not start a sub-agent for it.
+- **A script must be on disk to run.** Get scripts with `get_script_download`, not `get_reference`:
+  pass the names from the table above, with extension, for all scripts the task needs, in one call.
+  Then run the command it returns. It saves the exact files to `~/.autoxpp/cache/scripts/<file>`; run
+  them from there, never from the workspace. Never write out the text of a script yourself. A file that
+  a script reads, such as `template.html`, is loaded the same way. Before the first script of a session,
+  delete the files in that folder that are over 24 hours old, with one command for the whole folder.
+  After that, use the scripts that are there and load only what is missing. When a step says that a copy
+  is outdated, load that file again. Do not start a sub-agent for it.
+- **If `get_script_download` is missing, refuses the file type, or fails twice,** load each script with
+  `get_reference`, delete the old copy and save the text unchanged to the same folder.
 - **If you were told to read this file by path** (for example as a sub-agent given
   `.../autoxpp-test-composer/SKILL.md`), it is the same loader: do step 1, then apply these rules to
   every other path you were given.
